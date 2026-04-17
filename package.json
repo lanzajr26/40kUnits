@@ -1,0 +1,10 @@
+{
+  "name": "40kunits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phase-based Warhammer 40k unit ability viewer",
+  "scripts": {
+    "start": "node backend/server.js",
+    "start:backend": "node backend/server.js"
+  }
+}

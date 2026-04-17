@@ -1,0 +1,16 @@
+{
+  "name": "40kunits-backend",
+  "version": "1.0.0",
+  "description": "Backend API and scraper for 40kUnits",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "node-fetch": "^2.7.0"
+  }
+}
