@@ -1,0 +1,44 @@
+{
+  "ruleName": "Exquisite Swordsmanship",
+  "ruleText": [
+    {
+      "tag": "p",
+      "className": "ShowFluff legend2",
+      "text": "These warriors are peerless swordsmen, each demonstrating exquisite fighting form. Those who lock swords with these obsessive warriors do so at their peril."
+    },
+    {
+      "tag": "span",
+      "className": "tooltip00001",
+      "text": "EMPEROR’S CHILDREN"
+    },
+    {
+      "tag": "span",
+      "className": "tooltip00024",
+      "text": "Charge move"
+    },
+    {
+      "tag": "ul",
+      "className": "",
+      "text": "[LETHAL HITS][SUSTAINED HITS 1]"
+    }
+  ],
+  "enhancements": [
+    {
+      "name": "Faultless Opportunist",
+      "text": "Faultless Opportunist 15 ptsThis swordsman forever seeks opportunities to flaunt their dazzling and deadly bladework.EMPEROR’S CHILDREN model only. You can target the bearer’s unit with the Heroic Intervention Stratagem for 0CP, and can do so even if you have already targeted a different unit with that Stratagem this phase."
+    },
+    {
+      "name": "Blinding Speed",
+      "text": "Blinding Speed 25 ptsBy injecting powerful combat stimms distilled from the perfumed ichor of Daemonettes, these warriors slash out with diabolically enhanced speed.EMPEROR’S CHILDREN model only. Once per battle, at the start of the Fight phase, the bearer can use this Enhancement. If it does, until the end of the phase, models in the bearer’s unit have the Fights First ability."
+    },
+    {
+      "name": "Distortion",
+      "text": "Distortion 25 ptsThe sheen of this blade reflects to the bearer their own alluring countenance. In their image, they see an example of perfection. In reality, the bearer has become a hideous wretch, every ounce of elegance leached away to increase the daemon blade’s killing power.EMPEROR’S CHILDREN model only. Add 1 to the Attacks and Damage characteristics of melee weapons equipped by the bearer."
+    },
+    {
+      "name": "Rise to the Challenge",
+      "text": "Rise to the Challenge 30 ptsThis warriors arrogance is matched by a listless ennui at the galaxy's everyday stimuli. Should a worthy opponent challenge them in combat, they transform into a faultless duellist with skill beyond compare.EMPEROR’S CHILDREN INFANTRY model only. Once per battle, at the end of the Fight phase, if the bearer is within Engagement Range of three or more enemy models, it can use this Enhancement. If it does, the bearer can fight one additional time. When doing so, you can select one ability using the Exquisite Swordsmanship Detachment rule to apply to those attacks."
+    }
+  ],
+  "stratagems": []
+}

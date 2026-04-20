@@ -1,0 +1,16 @@
+{
+  "name": "Lasher tendrils",
+  "type": "Melee",
+  "stats": {
+    "range": "Melee",
+    "attacks": "6",
+    "skill": "3+",
+    "strength": "7",
+    "ap": "-1",
+    "damage": "1"
+  },
+  "abilities": "extra attacks",
+  "phases": [
+    "Fight"
+  ]
+}

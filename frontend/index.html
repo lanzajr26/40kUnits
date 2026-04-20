@@ -20,7 +20,7 @@
     </header>
 
     <main class="app-shell">
-      <section id="view-army" class="panel">
+      <section id="view-army" class="panel army-panel">
         <div class="panel-head">
           <h2>Emperor's Children Roster</h2>
           <p>Starting set for v1. Select a unit to load phase-specific actions and interactions.</p>
@@ -28,28 +28,107 @@
         <div id="unit-list" class="unit-grid"></div>
       </section>
 
-      <section id="view-unit" class="panel hidden">
-        <div class="unit-head-row">
-          <button id="back-button" class="button-secondary" type="button">Back to Roster</button>
-          <div>
-            <h2 id="unit-name">Unit</h2>
-            <p id="unit-meta" class="unit-meta"></p>
+      <section id="view-unit" class="tactical-shell hidden">
+        <header class="tactical-topbar panel">
+          <div class="topbar-brand">
+            <p class="kicker">Tactical Interface</p>
+            <h2>40kUnits</h2>
           </div>
+
+          <div class="topbar-controls">
+            <button id="back-button" class="button-secondary" type="button">Back to Roster</button>
+
+            <div class="unit-controls">
+              <div class="field-stack">
+                <label class="field-label" for="unit-select">Unit</label>
+                <select id="unit-select" class="input-select"></select>
+              </div>
+
+              <div class="field-stack">
+                <label class="field-label" for="detachment-select">Detachment</label>
+                <select id="detachment-select" class="input-select"></select>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="tactical-layout">
+          <aside class="phase-rail panel">
+            <div class="rail-head">
+              <p class="eyebrow">Phase Selector</p>
+              <p class="rail-copy">Choose the current step of play to filter the unit reference.</p>
+            </div>
+            <nav id="phase-tabs" class="phase-tabs" aria-label="Phase navigation"></nav>
+          </aside>
+
+          <div class="workspace-column">
+            <section class="unit-hero panel">
+              <div class="unit-head-row">
+                <div class="unit-head-content">
+                  <div class="unit-summary">
+                    <p class="eyebrow">Active Unit</p>
+                    <h2 id="unit-name">Unit</h2>
+                    <div id="unit-statline" class="unit-statline"></div>
+                    <p id="unit-keywords" class="unit-keywords"></p>
+                    <p id="unit-meta" class="unit-meta"></p>
+                  </div>
+
+                  <section class="unit-faction-panel">
+                    <div class="section-head compact">
+                      <p class="eyebrow">Faction Rule</p>
+                      <h3>Faction</h3>
+                    </div>
+                    <div id="faction-ability-list" class="faction-card-list"></div>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <div id="status" class="status hidden"></div>
+
+            <div class="workspace-main">
+              <section class="content-module panel">
+                <div class="section-head">
+                  <p class="eyebrow">Unit Actions</p>
+                  <h3>Abilities</h3>
+                </div>
+                <div id="ability-list" class="card-list ability-grid"></div>
+              </section>
+
+              <section class="content-module panel">
+                <div class="section-head">
+                  <p class="eyebrow">Detachment Rules</p>
+                  <h3>Detachment Effects</h3>
+                </div>
+                <div id="detachment-ability-list" class="card-list ability-grid"></div>
+              </section>
+
+              <section class="content-module panel">
+                <div class="section-head">
+                  <p class="eyebrow">Detachment Tactics</p>
+                  <h3>Detachment Stratagems</h3>
+                </div>
+                <div id="detachment-stratagem-list" class="card-list ability-grid"></div>
+              </section>
+
+              <section class="content-module panel">
+                <div class="section-head">
+                  <p class="eyebrow">Core Rules</p>
+                  <h3>Core Stratagems</h3>
+                </div>
+                <div id="core-stratagem-list" class="card-list ability-grid"></div>
+              </section>
+            </div>
+          </div>
+
+          <aside class="armory-rail panel">
+            <div class="section-head compact">
+              <p class="eyebrow">Unit Armory</p>
+              <h3>Weapons</h3>
+            </div>
+            <div id="weapon-list" class="armory-list"></div>
+          </aside>
         </div>
-
-        <nav id="phase-tabs" class="phase-tabs"></nav>
-
-        <div id="status" class="status hidden"></div>
-
-        <section>
-          <h3>Abilities</h3>
-          <div id="ability-list" class="card-list"></div>
-        </section>
-
-        <section>
-          <h3>Weapons</h3>
-          <div id="weapon-list" class="card-list"></div>
-        </section>
       </section>
     </main>
 

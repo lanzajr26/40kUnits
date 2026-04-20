@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOX-CASTRUM ARCHIVE | Phase Ability Viewer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#690005",
+                        "surface": "#131313",
+                        "surface-tint": "#e9b3ff",
+                        "on-tertiary-container": "#ff88b2",
+                        "secondary": "#e9c176",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#412d00",
+                        "secondary-container": "#604403",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container": "#20201f",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "tertiary": "#ffb0c8",
+                        "inverse-surface": "#e5e2e1",
+                        "on-surface-variant": "#d0c2d1",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#e9c176",
+                        "primary": "#e9b3ff",
+                        "primary-fixed": "#f7d8ff",
+                        "inverse-primary": "#80459c",
+                        "secondary-fixed": "#ffdea5",
+                        "surface-dim": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "surface-bright": "#393939",
+                        "on-tertiary": "#650034",
+                        "on-background": "#e5e2e1",
+                        "on-tertiary-fixed": "#3e001e",
+                        "on-primary-container": "#d695f2",
+                        "primary-container": "#60267c",
+                        "surface-container-high": "#2a2a2a",
+                        "tertiary-fixed-dim": "#ffb0c8",
+                        "background": "#131313",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffd9e2",
+                        "outline": "#998d9a",
+                        "on-primary-fixed-variant": "#662c82",
+                        "on-primary-fixed": "#310048",
+                        "on-primary": "#4d1069",
+                        "surface-variant": "#353535",
+                        "surface-container-highest": "#353535",
+                        "inverse-on-surface": "#313030",
+                        "surface-container-lowest": "#0e0e0e",
+                        "outline-variant": "#4d444f",
+                        "on-secondary-fixed": "#261900",
+                        "on-secondary-container": "#dab36a",
+                        "tertiary-container": "#840045",
+                        "primary-fixed-dim": "#e9b3ff",
+                        "on-tertiary-fixed-variant": "#8e004b"
+                    },
+                    "fontFamily": {
+                        "headline": ["Noto Serif"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #131313; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #604403; }
+        .asymmetric-border {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 100%, 0 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-tertiary selection:text-on-tertiary">
+<!-- TopAppBar -->
+<header class="fixed top-0 z-50 flex justify-between items-center w-full px-6 h-16 bg-stone-950/80 backdrop-blur-md shadow-[0_4px_20px_rgba(132,0,69,0.15)] border-b-0">
+<div class="flex items-center gap-8">
+<h1 class="text-2xl font-serif text-stone-100 tracking-tighter italic uppercase">VOX-CASTRUM ARCHIVE</h1>
+<nav class="hidden md:flex gap-6">
+<a class="font-serif tracking-widest uppercase text-yellow-500 border-b-2 border-yellow-500 pb-1" href="#">Units</a>
+<a class="font-serif tracking-widest uppercase text-stone-500 hover:text-stone-300 transition-colors duration-300" href="#">Detachments</a>
+<a class="font-serif tracking-widest uppercase text-stone-500 hover:text-stone-300 transition-colors duration-300" href="#">Army List</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 bg-surface-container-lowest px-4 py-1.5 border-l-2 border-secondary">
+<span class="material-symbols-outlined text-secondary text-sm">history</span>
+<span class="text-[10px] tracking-widest uppercase text-outline">Last Log: M41.724</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 font-serif tracking-widest uppercase text-xs hover:bg-purple-900/20 transition-all scale-95 active:scale-90">
+                Execute Phase
+            </button>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-stone-500 hover:text-stone-300 cursor-pointer">settings</span>
+<img alt="Commander Portrait" class="w-8 h-8 grayscale contrast-125 border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6AXih10M5KOwUD8QG0I3X8w_MXfgJqyRsHi7ETglubus8aqPoKYa6mUCejkcpnSYiWd2uKbFH0QsQBHh0YuxGPliH7EmiF45RYx7lhW5BU1A6qddcWSrBd_kKwrC6Fg5vUMmmRH0ZBoPMCReR-UjJV6VNuFDrQEnDjzeGb412pFvF99r2upfa2iqbNLlP6eIExVz7UsCd9VnpS5JbeQMv5Uvw3rHVSmbgE_TNynJGaiNVCcniooP-r523Na_BejBuoLiw37ScN4s"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-full w-64 bg-stone-950 bg-gradient-to-r from-stone-900 to-stone-950 shadow-[10px_0_30px_rgba(0,0,0,0.5)] z-40">
+<div class="p-6 mb-4">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Imperial Seal" class="w-10 h-10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtdZtomhYgdfv0JH0YJAQ_iIls22lGyqPtGU7fr8jswIkibZ7mALc9tEroUMFCJVk_Fw76ypqArIipU0nAHM1I6ep24xVoSnTjMnz_2qsOv2SzUhXyAOpkwKs8GEHdKXTK_T9VL-cqUUfjEJ7ikvEslQy3hv5_TBT5zBBOpsW_lsTlusAdmqwtDrTOwLgozNuZzQfjryCNM6T-fscHxcIbdXhYR_xsNzCMq13wzqnOns1SyE4v2lrdd1uCxV2_FYsPzeg--nsSPGM"/>
+<div>
+<h2 class="font-serif text-xs tracking-[0.2em] uppercase text-pink-500">PHASE SELECTOR</h2>
+<p class="text-[9px] text-stone-500 tracking-widest uppercase">Current Era: M41</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col">
+<button class="flex items-center gap-4 px-6 py-4 text-stone-600 hover:text-stone-300 hover:bg-stone-900/50 hover:translate-x-1 transition-all duration-200 font-serif text-xs tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined">gavel</span> Command
+                </button>
+<button class="flex items-center gap-4 px-6 py-4 text-stone-600 hover:text-stone-300 hover:bg-stone-900/50 hover:translate-x-1 transition-all duration-200 font-serif text-xs tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined">shutter_speed</span> Movement
+                </button>
+<button class="flex items-center gap-4 px-6 py-4 bg-purple-900/30 text-pink-400 border-r-4 border-pink-600 shadow-[inset_-10px_0_20px_rgba(132,0,69,0.2)] font-serif text-xs tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined">target</span> Shooting
+                </button>
+<button class="flex items-center gap-4 px-6 py-4 text-stone-600 hover:text-stone-300 hover:bg-stone-900/50 hover:translate-x-1 transition-all duration-200 font-serif text-xs tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined">bolt</span> Charge
+                </button>
+<button class="flex items-center gap-4 px-6 py-4 text-stone-600 hover:text-stone-300 hover:bg-stone-900/50 hover:translate-x-1 transition-all duration-200 font-serif text-xs tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined">swords</span> Fight
+                </button>
+<button class="flex items-center gap-4 px-6 py-4 text-stone-600 hover:text-stone-300 hover:bg-stone-900/50 hover:translate-x-1 transition-all duration-200 font-serif text-xs tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined">psychology</span> Morale
+                </button>
+</nav>
+<div class="p-6 space-y-4">
+<button class="w-full py-3 bg-secondary-container text-on-secondary-container text-[10px] tracking-widest uppercase font-bold hover:brightness-110 transition-all">
+                    Tactical Overview
+                </button>
+<div class="flex justify-between border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center text-stone-600 hover:text-stone-300 cursor-pointer">
+<span class="material-symbols-outlined text-sm">book</span>
+<span class="text-[8px] uppercase">Rules</span>
+</div>
+<div class="flex flex-col items-center text-stone-600 hover:text-stone-300 cursor-pointer">
+<span class="material-symbols-outlined text-sm">list_alt</span>
+<span class="text-[8px] uppercase">Glossary</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Persistent HUD Header -->
+<div class="bg-surface-container-low px-8 py-4 flex items-center justify-between shadow-xl border-b border-white/5">
+<div class="flex gap-4">
+<div class="space-y-1">
+<label class="block text-[8px] uppercase tracking-tighter text-secondary">Select Unit</label>
+<select class="bg-stone-900 border-none text-xs font-serif tracking-widest text-on-surface focus:ring-1 focus:ring-tertiary py-1 px-3">
+<option>NOISE MARINE SQUAD ALPHA</option>
+<option>SONIC DREADNOUGHT</option>
+<option>LUCIUS THE ETERNAL</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="block text-[8px] uppercase tracking-tighter text-secondary">Select Detachment</label>
+<select class="bg-stone-900 border-none text-xs font-serif tracking-widest text-on-surface focus:ring-1 focus:ring-tertiary py-1 px-3">
+<option>RENAISSANCE OF EXCESS</option>
+<option>KEEPER OF SECRETS INVASION</option>
+</select>
+</div>
+</div>
+<!-- Empty spacer to maintain dropdown position -->
+<div></div>
+</div>
+<!-- Content Area -->
+<div class="flex-1 p-8 overflow-y-auto custom-scrollbar bg-[radial-gradient(circle_at_50%_0%,rgba(96,38,124,0.1),transparent_70%)]">
+<!-- Unit Stat Line - Placed directly below dropdowns -->
+<div class="flex items-center gap-8 mb-8 pb-4 border-b border-white/5 w-fit">
+<div class="flex flex-col items-center">
+<span class="text-tertiary font-headline text-2xl font-bold tracking-tighter">6"</span>
+<span class="text-[9px] uppercase tracking-widest text-outline">M</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-on-surface font-headline text-2xl font-bold tracking-tighter">4</span>
+<span class="text-[9px] uppercase tracking-widest text-outline">T</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-on-surface font-headline text-2xl font-bold tracking-tighter">3+</span>
+<span class="text-[9px] uppercase tracking-widest text-outline">SV</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-on-surface font-headline text-2xl font-bold tracking-tighter">2</span>
+<span class="text-[9px] uppercase tracking-widest text-outline">W</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-on-surface font-headline text-2xl font-bold tracking-tighter">6+</span>
+<span class="text-[9px] uppercase tracking-widest text-outline">LD</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-secondary font-headline text-2xl font-bold tracking-tighter">2</span>
+<span class="text-[9px] uppercase tracking-widest text-outline">OC</span>
+</div>
+</div>
+<!-- Inner Header -->
+<div class="flex items-end justify-between mb-6 border-b border-outline-variant pb-2">
+<h3 class="font-headline text-4xl font-bold text-on-surface uppercase tracking-tight">Shooting Phase</h3>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 text-[10px] uppercase tracking-widest bg-tertiary text-on-tertiary font-bold">Abilities</button>
+<button class="px-4 py-1.5 text-[10px] uppercase tracking-widest border border-outline-variant text-outline hover:text-on-surface transition-colors">Detachment Stratagems</button>
+<button class="px-4 py-1.5 text-[10px] uppercase tracking-widest border border-outline-variant text-outline hover:text-on-surface transition-colors">Core Stratagems</button>
+</div>
+</div>
+<!-- Bento Grid for Abilities -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Ability Card 1 -->
+<div class="bg-surface-container border-l-4 border-tertiary p-6 shadow-lg relative overflow-hidden group">
+<div class="absolute -top-4 -right-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl">volume_up</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[9px] uppercase tracking-widest text-tertiary font-bold">Unit Ability</span>
+<h4 class="font-headline text-xl font-bold text-on-surface uppercase">Doom Siren</h4>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-0.5 text-[9px] font-bold uppercase">Active</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+                            Once per shooting phase, this unit can emit a sonic blast. Each model in the target unit suffers a <span class="text-tertiary font-bold">-1 to Hit</span> penalty until the end of the next turn.
+                        </p>
+<div class="flex gap-4 border-t border-outline-variant pt-4">
+<div>
+<p class="text-[8px] uppercase text-outline">Range</p>
+<p class="text-xs text-on-surface">12"</p>
+</div>
+<div>
+<p class="text-[8px] uppercase text-outline">Keywords</p>
+<p class="text-xs text-on-surface">Sonic, Debuff</p>
+</div>
+</div>
+</div>
+<!-- Ability Card 2 -->
+<div class="bg-surface-container border-l-4 border-secondary p-6 shadow-lg relative overflow-hidden group">
+<div class="absolute -top-4 -right-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-8xl">bolt</span>
+</div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[9px] uppercase tracking-widest text-secondary font-bold">Detachment Passive</span>
+<h4 class="font-headline text-xl font-bold text-on-surface uppercase">Excessive Firepower</h4>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">
+                            In your Shooting phase, each time a model in this unit makes an attack with a sonic weapon, on a Critical Hit, the attack gains the <span class="text-secondary font-bold">[SUSTAINED HITS 1]</span> ability.
+                        </p>
+<div class="flex gap-4 border-t border-outline-variant pt-4">
+<div>
+<p class="text-[8px] uppercase text-outline">Type</p>
+<p class="text-xs text-on-surface">Weapon Modifier</p>
+</div>
+</div>
+</div>
+<!-- Ability Card 3 -->
+<div class="bg-surface-container border-l-4 border-tertiary p-6 shadow-lg col-span-2 group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-[9px] uppercase tracking-widest text-tertiary font-bold">Symphony of Excess</span>
+<h4 class="font-headline text-xl font-bold text-on-surface uppercase">Perfect Cacophony</h4>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                            While this unit is within 6" of a friendly <span class="text-tertiary">Chaos Lord</span>, you can re-roll Wound rolls of 1 for attacks made by this unit in the Shooting phase. If the target is currently below its starting strength, re-roll the full Wound roll instead.
+                        </p>
+</div>
+</div>
+</div>
+</main>
+<!-- Armory Panel (Right) -->
+<aside class="w-80 bg-surface-container-lowest border-l border-white/5 flex flex-col h-full shadow-2xl">
+<div class="p-4 bg-surface-container-high border-b border-outline-variant">
+<h2 class="font-serif text-sm tracking-[0.2em] uppercase text-secondary">Unit Armory</h2>
+<p class="text-[9px] text-outline uppercase tracking-widest">Warp-Forged Munitions</p>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-2 space-y-2">
+<!-- Weapon Item 1 -->
+<div class="bg-surface-container p-3 border-l-2 border-tertiary hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<h5 class="text-[10px] font-bold uppercase tracking-tight text-on-surface group-hover:text-tertiary">Sonic Blaster</h5>
+<span class="text-[8px] text-outline font-mono">R: 24"</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">A</p><p class="text-[10px] text-on-surface">3</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">BS</p><p class="text-[10px] text-on-surface">3+</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">S</p><p class="text-[10px] text-on-surface">5</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">AP</p><p class="text-[10px] text-on-surface">-1</p></div>
+</div>
+</div>
+<!-- Weapon Item 2 -->
+<div class="bg-surface-container p-3 border-l-2 border-secondary hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<h5 class="text-[10px] font-bold uppercase tracking-tight text-on-surface group-hover:text-secondary">Blastmaster</h5>
+<span class="text-[8px] text-outline font-mono">R: 48"</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">A</p><p class="text-[10px] text-on-surface">D3</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">BS</p><p class="text-[10px] text-on-surface">3+</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">S</p><p class="text-[10px] text-on-surface">9</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">AP</p><p class="text-[10px] text-on-surface">-3</p></div>
+</div>
+</div>
+<!-- Weapon Item 3 -->
+<div class="bg-surface-container p-3 border-l-2 border-tertiary/50 hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<h5 class="text-[10px] font-bold uppercase tracking-tight text-on-surface">Doom Siren</h5>
+<span class="text-[8px] text-outline font-mono">R: 12"</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">A</p><p class="text-[10px] text-on-surface">D6</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">BS</p><p class="text-[10px] text-on-surface">N/A</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">S</p><p class="text-[10px] text-on-surface">6</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">AP</p><p class="text-[10px] text-on-surface">-2</p></div>
+</div>
+</div>
+<!-- Weapon Item 4 -->
+<div class="bg-surface-container p-3 border-l-2 border-stone-700 hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<h5 class="text-[10px] font-bold uppercase tracking-tight text-on-surface">Bolt Pistol</h5>
+<span class="text-[8px] text-outline font-mono">R: 12"</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">A</p><p class="text-[10px] text-on-surface">1</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">BS</p><p class="text-[10px] text-on-surface">3+</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">S</p><p class="text-[10px] text-on-surface">4</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">AP</p><p class="text-[10px] text-on-surface">0</p></div>
+</div>
+</div>
+<!-- Weapon Item 5 -->
+<div class="bg-surface-container p-3 border-l-2 border-stone-700 hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<h5 class="text-[10px] font-bold uppercase tracking-tight text-on-surface">Accursed Weapon</h5>
+<span class="text-[8px] text-outline font-mono">MELEE</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">A</p><p class="text-[10px] text-on-surface">4</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">WS</p><p class="text-[10px] text-on-surface">3+</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">S</p><p class="text-[10px] text-on-surface">5</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">AP</p><p class="text-[10px] text-on-surface">-2</p></div>
+</div>
+</div>
+<!-- Weapon Item 6 -->
+<div class="bg-surface-container p-3 border-l-2 border-stone-700 hover:bg-surface-container-high transition-colors group cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<h5 class="text-[10px] font-bold uppercase tracking-tight text-on-surface">Close Combat Weapon</h5>
+<span class="text-[8px] text-outline font-mono">MELEE</span>
+</div>
+<div class="grid grid-cols-4 gap-1">
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">A</p><p class="text-[10px] text-on-surface">3</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">WS</p><p class="text-[10px] text-on-surface">3+</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">S</p><p class="text-[10px] text-on-surface">4</p></div>
+<div class="text-center bg-stone-900 py-1"><p class="text-[7px] text-outline uppercase">AP</p><p class="text-[10px] text-on-surface">0</p></div>
+</div>
+</div>
+</div>
+<div class="p-4 bg-stone-900 text-center border-t border-outline-variant">
+<button class="w-full py-2 bg-transparent border border-secondary/30 text-secondary text-[10px] tracking-widest uppercase hover:bg-secondary/10 transition-colors">
+                    Wargear Options
+                </button>
+</div>
+</aside>
+</div>
+<!-- Floating UI Decoration -->
+<div class="fixed bottom-4 right-4 pointer-events-none opacity-20">
+<svg class="text-secondary" fill="none" height="100" viewbox="0 0 100 100" width="100" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0H20V2H2V20H0V0Z" fill="currentColor"></path>
+<path d="M100 100H80V98H98V80H100V100Z" fill="currentColor"></path>
+<path d="M100 0H80V2H98V20H100V0Z" fill="currentColor"></path>
+<path d="M0 100H20V98H2V80H0V100Z" fill="currentColor"></path>
+</svg>
+</div>
+</body></html>

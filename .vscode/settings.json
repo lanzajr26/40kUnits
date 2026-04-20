@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^Set-Location \"w:\\\\40kUnits\\\\backend\"; node -e \"const fs=require\\('fs'\\); const cheerio=require\\('cheerio'\\); const \\{ extractStatlineFromDatasheet, extractKeywordsFromDatasheet \\} = require\\('\\./scraper'\\); \\['tmp-lord-exultant\\.html','tmp-maulerfiend\\.html'\\]\\.forEach\\(\\(file\\) => \\{ const html=fs\\.readFileSync\\(file,'utf8'\\); const \\$=cheerio\\.load\\(html\\); console\\.log\\(file, JSON\\.stringify\\(\\{ statline: extractStatlineFromDatasheet\\(\\$\\), keywords: extractKeywordsFromDatasheet\\(\\$\\)\\.slice\\(0,6\\) \\}, null, 2\\)\\); \\}\\);\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

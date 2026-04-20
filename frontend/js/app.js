@@ -1,29 +1,50 @@
 import { renderUnitView } from "/js/unit.js";
+import { getDetachmentOptions } from "/js/detachments.js";
 
 const EC_UNITS = [
+  { name: "Chaos Rhino", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Chaos-Rhino" },
+  {
+    name: "Daemon Prince of Slaanesh with Wings",
+    wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Daemon-Prince-of-Slaanesh-with-Wings"
+  },
+  { name: "Defiler", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Defiler" },
+  { name: "Flawless Blades", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Flawless-Blades" },
+  { name: "Fulgrim", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Fulgrim" },
+  { name: "Infractors", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Infractors" },
   { name: "Lord Exultant", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Lord-Exultant" },
+  { name: "Lord Kakophonist", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Lord-Kakophonist" },
   { name: "Lucius the Eternal", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Lucius-the-Eternal" },
-  { name: "Daemon Prince", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Daemon-Prince" },
+  { name: "Maulerfiend", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Maulerfiend" },
   { name: "Noise Marines", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Noise-Marines" },
-  { name: "Legionaries", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Legionaries" },
-  { name: "Chaos Rhino", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Chaos-Rhino" }
+  { name: "Sorcerer", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Sorcerer" },
+  { name: "Tormentors", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Tormentors" }
 ];
 
 const elements = {
   armyView: document.getElementById("view-army"),
   unitView: document.getElementById("view-unit"),
   unitList: document.getElementById("unit-list"),
+  unitSelect: document.getElementById("unit-select"),
   unitName: document.getElementById("unit-name"),
+  unitStatline: document.getElementById("unit-statline"),
+  unitKeywords: document.getElementById("unit-keywords"),
   unitMeta: document.getElementById("unit-meta"),
   backButton: document.getElementById("back-button"),
+  detachmentSelect: document.getElementById("detachment-select"),
   phaseTabs: document.getElementById("phase-tabs"),
+  factionAbilityList: document.getElementById("faction-ability-list"),
   abilityList: document.getElementById("ability-list"),
+  detachmentAbilityList: document.getElementById("detachment-ability-list"),
+  detachmentStratagemList: document.getElementById("detachment-stratagem-list"),
+  coreStratagemList: document.getElementById("core-stratagem-list"),
   weaponList: document.getElementById("weapon-list"),
   status: document.getElementById("status")
 };
 
 const state = {
   activePhase: "Command",
+  activeDetachmentId: "peerless-bladesmen",
+  currentUnit: null,
   currentUnitData: null
 };
 
@@ -55,9 +76,15 @@ function renderCurrentUnit() {
     return;
   }
 
+  if (state.currentUnit) {
+    elements.unitSelect.value = state.currentUnit.wahapediaPath;
+  }
+
   renderUnitView({
     unitData: state.currentUnitData,
+    unit: state.currentUnitData,
     activePhase: state.activePhase,
+    activeDetachmentId: state.activeDetachmentId,
     onPhaseChange: (phase) => {
       state.activePhase = phase;
       renderCurrentUnit();
@@ -68,6 +95,8 @@ function renderCurrentUnit() {
 
 async function loadUnit(unit) {
   state.activePhase = "Command";
+  state.currentUnit = unit;
+  elements.unitSelect.value = unit.wahapediaPath;
   showUnitView();
   setStatus("Loading datasheet...", false);
 
@@ -84,10 +113,16 @@ async function loadUnit(unit) {
     renderCurrentUnit();
   } catch (error) {
     elements.unitName.textContent = unit.name;
+    elements.unitStatline.innerHTML = "";
+    elements.unitKeywords.textContent = "";
     elements.unitMeta.textContent = unit.wahapediaPath;
     setStatus(`Failed to load unit: ${error.message}`, true);
+    elements.factionAbilityList.innerHTML = "";
     elements.abilityList.innerHTML = "";
     elements.weaponList.innerHTML = "";
+    elements.detachmentAbilityList.innerHTML = "";
+    elements.detachmentStratagemList.innerHTML = "";
+    elements.coreStratagemList.innerHTML = "";
   }
 }
 
@@ -114,8 +149,48 @@ function renderUnitButtons() {
   });
 }
 
+function renderUnitOptions() {
+  elements.unitSelect.innerHTML = "";
+
+  EC_UNITS.forEach((unit) => {
+    const option = document.createElement("option");
+    option.value = unit.wahapediaPath;
+    option.textContent = unit.name;
+    elements.unitSelect.appendChild(option);
+  });
+}
+
+function findUnitByPath(wahapediaPath) {
+  return EC_UNITS.find((unit) => unit.wahapediaPath === wahapediaPath) || null;
+}
+
+function renderDetachmentOptions() {
+  elements.detachmentSelect.innerHTML = "";
+
+  getDetachmentOptions().forEach((detachment) => {
+    const option = document.createElement("option");
+    option.value = detachment.id;
+    option.textContent = detachment.name;
+    elements.detachmentSelect.appendChild(option);
+  });
+
+  elements.detachmentSelect.value = state.activeDetachmentId;
+}
+
 function init() {
+  renderUnitOptions();
+  renderDetachmentOptions();
   renderUnitButtons();
+  elements.unitSelect.addEventListener("change", (event) => {
+    const selectedUnit = findUnitByPath(event.target.value);
+    if (selectedUnit) {
+      loadUnit(selectedUnit);
+    }
+  });
+  elements.detachmentSelect.addEventListener("change", (event) => {
+    state.activeDetachmentId = event.target.value;
+    renderCurrentUnit();
+  });
   elements.backButton.addEventListener("click", () => {
     showArmyView();
     setStatus("", false);

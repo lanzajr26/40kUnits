@@ -1,14 +1,15 @@
 const fetch = require("node-fetch");
 const cheerio = require("cheerio");
+const { getFactionRules } = require("./factionRules");
 
 const BASE_URL = "https://wahapedia.ru";
 const PHASES = ["Command", "Movement", "Shooting", "Charge", "Fight"];
 
 const PHASE_PATTERNS = [
   { phase: "Command", regex: /\bcommand phase\b|\bstart of your command\b|\bend of your command\b/i },
-  { phase: "Movement", regex: /\bmovement phase\b|\bnormal move\b|\badvance\b|\bfall back\b|\bwhen this unit moves\b/i },
+  { phase: "Movement", regex: /\bmovement phase\b|\bnormal move\b|\badvance(?:d)?\b|\bfell back\b|\bfall back\b|\bwhen this unit moves\b/i },
   { phase: "Shooting", regex: /\bshooting phase\b|\bselected to shoot\b|\bshoot\b|\boverwatch\b/i },
-  { phase: "Charge", regex: /\bcharge phase\b|\bdeclared a charge\b|\bcharging\b|\bcharge move\b/i },
+  { phase: "Charge", regex: /\bcharge phase\b|\bdeclare a charge\b|\bdeclared a charge\b|\bcharging\b|\bcharge move\b/i },
   { phase: "Fight", regex: /\bfight phase\b|\bselected to fight\b|\bfights? first\b|\bfights? on death\b|\bmelee\b/i }
 ];
 
@@ -28,6 +29,14 @@ function inferWeaponPhases(typeText) {
     return ["Fight"];
   }
   return ["Shooting"];
+}
+
+function toDisplayLabel(value) {
+  return normalizeText(value)
+    .split(" ")
+    .filter(Boolean)
+    .map((part) => (/^\d/.test(part) ? part : `${part.charAt(0).toUpperCase()}${part.slice(1).toLowerCase()}`))
+    .join(" ");
 }
 
 function parseNamedAbilitySegments(rawText) {
@@ -62,12 +71,47 @@ function parseNamedAbilitySegments(rawText) {
   }).filter((entry) => entry.description.length > 0);
 }
 
+function extractTooltipAbility($, abilityNode, label) {
+  const tooltipRef = $(abilityNode).find("[data-tooltip-content]").first().attr("data-tooltip-content");
+  if (!tooltipRef || !tooltipRef.startsWith("#")) {
+    return null;
+  }
+
+  const tooltipNode = $(tooltipRef).first();
+  if (!tooltipNode.length) {
+    return null;
+  }
+
+  const title = normalizeText(tooltipNode.find(".tooltip_header").first().text()) || label;
+  const body = tooltipNode.clone();
+  body.find(".tooltip_header, .tooltip_link, .ShowFluff").remove();
+
+  const description = normalizeText(body.text());
+  if (!description) {
+    return null;
+  }
+
+  return {
+    name: title,
+    description,
+    phases: inferAbilityPhases(description)
+  };
+}
+
 function extractSectionAbilities($, abilityNode, sectionName) {
   const abilities = [];
 
   const rawText = normalizeText($(abilityNode).text());
   if (!rawText) {
     return abilities;
+  }
+
+  if (/^FACTION:/i.test(rawText)) {
+    const factionAbility = extractTooltipAbility($, abilityNode, "Faction Ability");
+    if (factionAbility) {
+      abilities.push(factionAbility);
+      return abilities;
+    }
   }
 
   const splitAbilities = parseNamedAbilitySegments(rawText);
@@ -126,6 +170,22 @@ function extractWeaponsFromDatasheet($) {
 
   let currentType = "Ranged";
 
+  function extractWeaponNameAndAbilities(nameCell) {
+    const abilityBadges = nameCell
+      .find(".kwb2")
+      .map((__, node) => toDisplayLabel($(node).text()))
+      .get()
+      .filter(Boolean);
+
+    const baseNameCell = nameCell.clone();
+    baseNameCell.find(".kwb2").remove();
+
+    return {
+      name: normalizeText(baseNameCell.text()),
+      abilities: abilityBadges.join(", ")
+    };
+  }
+
   mainTable.find("tr").each((_, row) => {
     const rowText = normalizeText($(row).text()).toUpperCase();
     if (rowText.includes("RANGED WEAPONS")) {
@@ -144,8 +204,9 @@ function extractWeaponsFromDatasheet($) {
 
     const allCells = $(row).find("td");
     const statsCells = allCells.slice(2).map((__, td) => normalizeText($(td).text())).get();
+    const weaponProfile = extractWeaponNameAndAbilities(nameCell);
 
-    const weaponName = normalizeText(nameCell.text());
+    const weaponName = weaponProfile.name;
     if (!weaponName) {
       return;
     }
@@ -161,12 +222,66 @@ function extractWeaponsFromDatasheet($) {
         ap: statsCells[4] || "",
         damage: statsCells[5] || ""
       },
-      abilities: "",
+      abilities: weaponProfile.abilities,
       phases: inferWeaponPhases(currentType)
     });
   });
 
   return weapons;
+}
+
+function extractStatlineFromDatasheet($) {
+  const statline = {
+    movement: "",
+    toughness: "",
+    save: "",
+    wounds: "",
+    leadership: "",
+    objectiveControl: "",
+    invulnerableSave: ""
+  };
+
+  $(".dsProfileWrap .dsCharWrap").each((_, node) => {
+    const label = normalizeText($(node).find(".dsCharName").first().text()).toLowerCase();
+    const value = normalizeText($(node).find(".dsCharValue").first().text());
+
+    if (!label || !value) {
+      return;
+    }
+
+    if (label === "m") {
+      statline.movement = value;
+      return;
+    }
+
+    if (label === "t") {
+      statline.toughness = value;
+      return;
+    }
+
+    if (label === "sv") {
+      statline.save = value;
+      return;
+    }
+
+    if (label === "w") {
+      statline.wounds = value;
+      return;
+    }
+
+    if (label === "ld") {
+      statline.leadership = value;
+      return;
+    }
+
+    if (label === "oc") {
+      statline.objectiveControl = value;
+    }
+  });
+
+  statline.invulnerableSave = normalizeText($(".dsInvulWrap .dsCharInvulValue").first().text());
+
+  return statline;
 }
 
 function dedupeAbilities(abilities) {
@@ -179,6 +294,56 @@ function dedupeAbilities(abilities) {
     seen.add(key);
     return true;
   });
+}
+
+function extractKeywordsFromDatasheet($) {
+  const keywordColumnText = $(".ds2colKW")
+    .first()
+    .children("div")
+    .map((_, node) => normalizeText($(node).text()))
+    .get()
+    .find((text) => text.startsWith("KEYWORDS:"));
+
+  if (!keywordColumnText) {
+    return [];
+  }
+
+  return keywordColumnText
+    .replace(/^KEYWORDS:\s*/i, "")
+    .split(",")
+    .map((entry) => normalizeText(entry))
+    .filter(Boolean);
+}
+
+function normalizeTag(value) {
+  return normalizeText(value)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function deriveUnitTags(name, keywords) {
+  const tags = new Set(keywords.map((keyword) => normalizeTag(keyword)).filter(Boolean));
+  const normalizedName = normalizeTag(name);
+
+  if (normalizedName) {
+    tags.add(normalizedName);
+  }
+
+  if (normalizedName.includes("daemon-prince")) {
+    tags.add("daemon-prince");
+  }
+
+  return Array.from(tags);
+}
+
+function excludeFactionRulesFromAbilities(abilities, factionRules) {
+  if (!factionRules.length) {
+    return abilities;
+  }
+
+  const factionRuleNames = new Set(factionRules.map((rule) => normalizeText(rule.name).toLowerCase()));
+  return abilities.filter((ability) => !factionRuleNames.has(normalizeText(ability.name).toLowerCase()));
 }
 
 async function fetchUnitData(wahapediaPath) {
@@ -206,14 +371,22 @@ async function fetchUnitData(wahapediaPath) {
   const faction = headingParts.length > 1 ? headingParts[0] : "Unknown Faction";
   const name = titleName || headingParts[headingParts.length - 1] || "Unknown Unit";
 
-  const abilities = dedupeAbilities(extractAbilitiesFromDatasheet($));
+  const factionRules = getFactionRules(faction);
+  const abilities = excludeFactionRulesFromAbilities(dedupeAbilities(extractAbilitiesFromDatasheet($)), factionRules);
   const weapons = extractWeaponsFromDatasheet($);
+  const statline = extractStatlineFromDatasheet($);
+  const keywords = extractKeywordsFromDatasheet($);
+  const tags = deriveUnitTags(name, keywords);
 
   return {
     name,
     faction,
+    factionAbilities: factionRules,
     sourcePath: safePath,
     abilities,
+    statline,
+    keywords,
+    tags,
     weapons,
     supportedPhases: PHASES
   };
@@ -221,5 +394,10 @@ async function fetchUnitData(wahapediaPath) {
 
 module.exports = {
   fetchUnitData,
-  inferAbilityPhases
+  inferAbilityPhases,
+  extractAbilitiesFromDatasheet,
+  extractWeaponsFromDatasheet,
+  extractStatlineFromDatasheet,
+  extractKeywordsFromDatasheet,
+  deriveUnitTags
 };
