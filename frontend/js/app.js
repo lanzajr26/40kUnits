@@ -3,6 +3,7 @@ import { getDetachmentOptions } from "/js/detachments.js";
 
 const EC_UNITS = [
   { name: "Chaos Rhino", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Chaos-Rhino" },
+  { name: "Chaos Terminators", wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Chaos-Terminators" },
   {
     name: "Daemon Prince of Slaanesh with Wings",
     wahapediaPath: "/wh40k10ed/factions/emperor-s-children/Daemon-Prince-of-Slaanesh-with-Wings"
@@ -38,7 +39,9 @@ const elements = {
   detachmentStratagemList: document.getElementById("detachment-stratagem-list"),
   coreStratagemList: document.getElementById("core-stratagem-list"),
   weaponList: document.getElementById("weapon-list"),
-  status: document.getElementById("status")
+  status: document.getElementById("status"),
+  syncButton: document.getElementById("sync-button"),
+  syncStatus: document.getElementById("sync-status")
 };
 
 const state = {
@@ -177,6 +180,31 @@ function renderDetachmentOptions() {
   elements.detachmentSelect.value = state.activeDetachmentId;
 }
 
+async function syncFromWahapedia() {
+  elements.syncButton.disabled = true;
+  elements.syncButton.textContent = "Syncing...";
+  elements.syncStatus.textContent = "";
+  elements.syncStatus.classList.remove("hidden", "error");
+
+  try {
+    const response = await fetch("/api/sync", { method: "POST" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = await response.json();
+
+    const failText = result.failed.length
+      ? ` ${result.failed.length} failed: ${result.failed.map((f) => f.name).join(", ")}.`
+      : "";
+    elements.syncStatus.textContent = `Sync complete. ${result.synced} units updated.${failText}`;
+    if (result.failed.length) elements.syncStatus.classList.add("error");
+  } catch (error) {
+    elements.syncStatus.textContent = `Sync failed: ${error.message}`;
+    elements.syncStatus.classList.add("error");
+  } finally {
+    elements.syncButton.disabled = false;
+    elements.syncButton.textContent = "Resync Rosters";
+  }
+}
+
 function init() {
   renderUnitOptions();
   renderDetachmentOptions();
@@ -195,6 +223,7 @@ function init() {
     showArmyView();
     setStatus("", false);
   });
+  elements.syncButton.addEventListener("click", syncFromWahapedia);
 }
 
 init();

@@ -2,6 +2,8 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const { fetchUnitData } = require("./scraper");
+const { loadCache, saveCache } = require("./cache");
+const { UNITS } = require("./unitList");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -11,6 +13,8 @@ app.use(express.json());
 
 const frontendPath = path.resolve(__dirname, "..", "frontend");
 app.use(express.static(frontendPath));
+
+let unitCache = loadCache();
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
@@ -27,8 +31,14 @@ app.get("/api/unit", async (req, res) => {
     return res.status(400).json({ error: "wahapediaPath must start with /wh40k10ed/." });
   }
 
+  if (unitCache[wahapediaPath]) {
+    return res.json(unitCache[wahapediaPath]);
+  }
+
   try {
     const unitData = await fetchUnitData(wahapediaPath);
+    unitCache[wahapediaPath] = unitData;
+    saveCache(unitCache);
     res.json(unitData);
   } catch (error) {
     res.status(502).json({
@@ -36,6 +46,24 @@ app.get("/api/unit", async (req, res) => {
       details: error.message
     });
   }
+});
+
+app.post("/api/sync", async (_req, res) => {
+  const results = { synced: 0, failed: [] };
+
+  for (const unit of UNITS) {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      const unitData = await fetchUnitData(unit.wahapediaPath);
+      unitCache[unit.wahapediaPath] = unitData;
+      results.synced++;
+    } catch (error) {
+      results.failed.push({ name: unit.name, error: error.message });
+    }
+  }
+
+  saveCache(unitCache);
+  res.json(results);
 });
 
 app.get("*", (_req, res) => {

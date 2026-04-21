@@ -330,7 +330,7 @@ export function renderUnitView({
   elements.unitName.textContent = unitData.name || "Unknown Unit";
   renderUnitStatline(elements.unitStatline, unitData.statline);
   renderUnitKeywords(elements.unitKeywords, unitData.keywords);
-  elements.unitMeta.textContent = `Source: ${unitData.sourcePath}`;
+  elements.unitMeta.textContent = "";
   elements.detachmentSelect.value = activeDetachmentId;
 
   renderPhaseTabs(elements.phaseTabs, activePhase, onPhaseChange);

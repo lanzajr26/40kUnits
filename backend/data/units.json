@@ -1,0 +1,2239 @@
+{
+  "/wh40k10ed/factions/emperor-s-children/Chaos-Rhino": {
+    "name": "Chaos Rhino",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Chaos-Rhino",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Deadly Demise D3, Firing Deck 2",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Assault Vehicle",
+        "description": "Units can disembark from this TRANSPORT after it has Advanced. Units that do so count as having made a Normal move that phase, and cannot declare a charge in the same turn, but can otherwise act normally.",
+        "phases": [
+          "Movement",
+          "Charge"
+        ]
+      },
+      {
+        "name": "TRANSPORT",
+        "description": "This model has a transport capacity of 12 EMPEROR’S CHILDREN INFANTRY models (excluding TERMINATOR and FLAWLESS BLADE models).",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "12\"",
+      "toughness": "9",
+      "save": "3+",
+      "wounds": "10",
+      "leadership": "6+",
+      "objectiveControl": "2",
+      "invulnerableSave": ""
+    },
+    "keywords": [
+      "VEHICLE",
+      "TRANSPORT",
+      "DEDICATED TRANSPORT",
+      "SMOKE",
+      "CHAOS",
+      "SLAANESH",
+      "RHINO"
+    ],
+    "tags": [
+      "vehicle",
+      "transport",
+      "dedicated-transport",
+      "smoke",
+      "chaos",
+      "slaanesh",
+      "rhino",
+      "chaos-rhino"
+    ],
+    "weapons": [
+      {
+        "name": "Combi-bolter",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Rapid Fire 2",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Combi-weapon",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Anti-infantry 4+, Devastating Wounds, Rapid Fire 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Havoc launcher",
+        "type": "Ranged",
+        "stats": {
+          "range": "48\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Blast",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Armoured tracks",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": "6",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Daemon-Prince-of-Slaanesh-with-Wings": {
+    "name": "Daemon Prince of Slaanesh with Wings",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Daemon-Prince-of-Slaanesh-with-Wings",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Deadly Demise D3, Deep Strike",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Daemonic Destruction",
+        "description": "Each time this model ends a Charge move, select one enemy unit within Engagement Range of it and roll one D6 for each of this model’s remaining wounds: for each 4+, that enemy unit suffers 1 mortal wound (to a maximum of 6 mortal wounds).",
+        "phases": [
+          "Charge"
+        ]
+      },
+      {
+        "name": "Stimulated by Pain",
+        "description": "Each time an attack is allocated to this model, subtract 1 from the Damage characteristic of that attack.",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "14\"",
+      "toughness": "9",
+      "save": "2+",
+      "wounds": "10",
+      "leadership": "6+",
+      "objectiveControl": "3",
+      "invulnerableSave": "4+"
+    },
+    "keywords": [
+      "MONSTER",
+      "FLY",
+      "CHARACTER",
+      "CHAOS",
+      "DAEMON",
+      "SLAANESH",
+      "DAEMON PRINCE WITH WINGS"
+    ],
+    "tags": [
+      "monster",
+      "fly",
+      "character",
+      "chaos",
+      "daemon",
+      "slaanesh",
+      "daemon-prince-with-wings",
+      "daemon-prince-of-slaanesh-with-wings",
+      "daemon-prince"
+    ],
+    "weapons": [
+      {
+        "name": "Infernal cannon",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "2"
+        },
+        "abilities": "",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Hellforged weapons – strike",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "8",
+          "ap": "-2",
+          "damage": "3"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Hellforged weapons – sweep",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "14",
+          "skill": "2+",
+          "strength": "6",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Defiler": {
+    "name": "Defiler",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Defiler",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Deadly Demise D6",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Scuttling Walker",
+        "description": "Each time this unit makes a Normal, Advance or Fall Back move, it can move through models (excluding TITANIC models) and terrain features. When doing so, it can move within Engagement Range of enemy models, but cannot end that move within Engagement Range of them, and any Desperate Escape test is automatically passed.",
+        "phases": [
+          "Movement"
+        ]
+      },
+      {
+        "name": "Revel in Desecration",
+        "description": "Each time this model makes an attack that targets an enemy unit that is not below Half-strength, add 1 to the Hit roll.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "DAMAGED: 1-6 WOUNDS REMAINING",
+        "description": "While this model has 1-6 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "12\"",
+      "toughness": "11",
+      "save": "3+",
+      "wounds": "18",
+      "leadership": "6+",
+      "objectiveControl": "5",
+      "invulnerableSave": "5+"
+    },
+    "keywords": [
+      "VEHICLE",
+      "WALKER",
+      "CHAOS",
+      "SLAANESH",
+      "DAEMON",
+      "DEFILER"
+    ],
+    "tags": [
+      "vehicle",
+      "walker",
+      "chaos",
+      "slaanesh",
+      "daemon",
+      "defiler"
+    ],
+    "weapons": [
+      {
+        "name": "Hades battle cannon",
+        "type": "Ranged",
+        "stats": {
+          "range": "48\"",
+          "attacks": "D6+3",
+          "skill": "3+",
+          "strength": "10",
+          "ap": "-1",
+          "damage": "3"
+        },
+        "abilities": "Blast",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Ectoplasma destructor",
+        "type": "Ranged",
+        "stats": {
+          "range": "36\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": "12",
+          "ap": "-3",
+          "damage": "3"
+        },
+        "abilities": "Blast",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Excruciator cannon",
+        "type": "Ranged",
+        "stats": {
+          "range": "36\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": "6",
+          "ap": "-1",
+          "damage": "2"
+        },
+        "abilities": "",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Magma cutters",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "9",
+          "ap": "-4",
+          "damage": "D6"
+        },
+        "abilities": "Melta 2",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Heavy baleflamer",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "D6+3",
+          "skill": "N/A",
+          "strength": "7",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Ignores Cover, Torrent",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Hades lascannon",
+        "type": "Ranged",
+        "stats": {
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "12",
+          "ap": "-3",
+          "damage": "D6+1"
+        },
+        "abilities": "",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Heavy reaper autocannon",
+        "type": "Ranged",
+        "stats": {
+          "range": "48\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "9",
+          "ap": "-1",
+          "damage": "3"
+        },
+        "abilities": "Devastating Wounds, Sustained Hits 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Heavy missile launcher – krak",
+        "type": "Ranged",
+        "stats": {
+          "range": "48\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "10",
+          "ap": "-2",
+          "damage": "D6+1"
+        },
+        "abilities": "",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Heavy missile launcher – frag",
+        "type": "Ranged",
+        "stats": {
+          "range": "48\"",
+          "attacks": "2D6",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Blast",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Shearing claws – strike",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": "16",
+          "ap": "-3",
+          "damage": "D6+1"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Shearing claws – sweep",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "3+",
+          "strength": "6",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Electroscourge",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": "12",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Extra Attacks, Sustained Hits 2",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Flawless-Blades": {
+    "name": "Flawless Blades",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Flawless-Blades",
+    "abilities": [
+      {
+        "name": "Daemonic Patrons",
+        "description": "Each time this unit is selected to fight, it can call upon daemonic patrons. If it does, until the end of the phase, each time a model in this unit makes an attack, an unmodified Wound roll of 3+ scores a Critical Wound. At the end of the Fight phase, if this unit called upon daemonic patrons this phase and no enemy models were destroyed by attacks made by models in this unit this phase, one model in this unit is destroyed.",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "8\"",
+      "toughness": "5",
+      "save": "3+",
+      "wounds": "3",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": "5+"
+    },
+    "keywords": [
+      "INFANTRY",
+      "GRENADES",
+      "CHAOS",
+      "SLAANESH",
+      "FLAWLESS BLADES"
+    ],
+    "tags": [
+      "infantry",
+      "grenades",
+      "chaos",
+      "slaanesh",
+      "flawless-blades"
+    ],
+    "weapons": [
+      {
+        "name": "Bolt pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Blissblade",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": "6",
+          "ap": "-3",
+          "damage": "2"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Fulgrim": {
+    "name": "Fulgrim",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Fulgrim",
+    "abilities": [
+      {
+        "name": "Beguiling Form",
+        "description": "Each time a model makes an attack that targets this model, subtract 1 from the Hit roll.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Daemonic Speed",
+        "description": "This model has the Fights First ability.",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "DAEMON PRIMARCH OF SLAANESH",
+        "description": "Enthralling Hypnosis (Aura): While an enemy unit is within 6\" of this model, each time that unit is selected to Fall Back, it must take a Leadership test. If that test is failed, that unit must Remain Stationary this phase instead.",
+        "phases": [
+          "Movement"
+        ]
+      },
+      {
+        "name": "SUPREME COMMANDER",
+        "description": "If this model is in your army, it must be your WARLORD.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "CORE",
+        "description": "Deadly Demise D6, Deep Strike",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Daemonic Poisons",
+        "description": "In your Shooting phase and the Fight phase, after this model has finished making its attacks, select one enemy unit hit by one or more of those attacks. Until the end of the battle, that enemy unit is poisoned. At the start of each player’s Command phase, roll one D6 for each poisoned enemy unit on the battlefield: on a 4+,that enemy unit suffers D3 mortal wounds.",
+        "phases": [
+          "Command",
+          "Shooting",
+          "Fight"
+        ]
+      },
+      {
+        "name": "Daemon Primarch of Slaanesh",
+        "description": "At the start of your opponent’s Command phase, select one of the abilities in the Daemon Primarch of Slaanesh section. Until the start of your opponent’s next Command phase, this model has that ability.",
+        "phases": [
+          "Command"
+        ]
+      },
+      {
+        "name": "Serpentine",
+        "description": "Each time this model makes a Normal, Advance or Fall Back move, it can move over sections of terrain features that are 4\" or less in height.",
+        "phases": [
+          "Movement"
+        ]
+      },
+      {
+        "name": "DAMAGED: 1-6 WOUNDS REMAINING",
+        "description": "While this model has 1-6 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "16\"",
+      "toughness": "11",
+      "save": "2+",
+      "wounds": "16",
+      "leadership": "5+",
+      "objectiveControl": "6",
+      "invulnerableSave": "4+"
+    },
+    "keywords": [
+      "MONSTER",
+      "FLY",
+      "CHARACTER",
+      "EPIC HERO",
+      "DAEMON",
+      "CHAOS",
+      "SLAANESH",
+      "PRIMARCH",
+      "FULGRIM"
+    ],
+    "tags": [
+      "monster",
+      "fly",
+      "character",
+      "epic-hero",
+      "daemon",
+      "chaos",
+      "slaanesh",
+      "primarch",
+      "fulgrim"
+    ],
+    "weapons": [
+      {
+        "name": "Malefic lash",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "8",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Sustained Hits 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Daemonic blades – strike",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "14",
+          "ap": "-3",
+          "damage": "D6+1"
+        },
+        "abilities": "Sustained Hits 1",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Daemonic blades – sweep",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "12",
+          "skill": "2+",
+          "strength": "8",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Sustained Hits 1",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Serpentine tail",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "6",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Extra Attacks",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Infractors": {
+    "name": "Infractors",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Infractors",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Scouts 6\"",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Excessive Assault",
+        "description": "Each time a model in this unit targets an enemy unit with a melee attack, re-roll a Wound roll of 1. If that enemy unit is within range of an objective marker, you can re-roll the Wound roll instead.",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Icon of Excess",
+        "description": "At the end of your Shooting phase or the Fight phase, if the bearer’s unit destroyed one or more enemy units that phase, the bearer’s unit takes a Leadership test. If that test is passed, you gain 1CP.",
+        "phases": [
+          "Shooting",
+          "Fight"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "7\"",
+      "toughness": "4",
+      "save": "3+",
+      "wounds": "2",
+      "leadership": "6+",
+      "objectiveControl": "2",
+      "invulnerableSave": ""
+    },
+    "keywords": [
+      "INFANTRY",
+      "BATTLELINE",
+      "GRENADES",
+      "CHAOS",
+      "SLAANESH",
+      "INFRACTORS"
+    ],
+    "tags": [
+      "infantry",
+      "battleline",
+      "grenades",
+      "chaos",
+      "slaanesh",
+      "infractors"
+    ],
+    "weapons": [
+      {
+        "name": "Bolt pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma pistol - standard",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "7",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma pistol - supercharge",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "8",
+          "ap": "-3",
+          "damage": "2"
+        },
+        "abilities": "Hazardous, Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Duelling sabre",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Power sword",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Rapture lash",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Lord-Exultant": {
+    "name": "Lord Exultant",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Lord-Exultant",
+    "abilities": [
+      {
+        "name": "LORD OF THE HOST",
+        "description": "If this model is attached to an EMPEROR’S CHILDREN BATTLELINE unit during the Declare Battle Formations step, this model has the Infiltrators and Scouts 6\" abilities.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "CORE",
+        "description": "Leader",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Perfectionists",
+        "description": "While this model is leading a unit, weapons equipped by models in that unit have the [LETHAL HITS] ability.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Euphoric Strikes",
+        "description": "Once per battle, at the start of the Fight phase, this model can use this ability. If it does, until the end of the phase, add 3 to the Attacks characteristic of melee weapons equipped by this model and improve the Armour Penetration characteristic of those weapons by 1.",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "This model can be attached to the following units",
+        "description": "InfractorsTormentors",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "7\"",
+      "toughness": "4",
+      "save": "3+",
+      "wounds": "5",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": "4+"
+    },
+    "keywords": [
+      "INFANTRY",
+      "CHARACTER",
+      "GRENADES",
+      "CHAOS",
+      "SLAANESH",
+      "LORD EXULTANT"
+    ],
+    "tags": [
+      "infantry",
+      "character",
+      "grenades",
+      "chaos",
+      "slaanesh",
+      "lord-exultant"
+    ],
+    "weapons": [
+      {
+        "name": "Bolt pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma pistol - standard",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": "7",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma pistol - supercharge",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "2+",
+          "strength": "8",
+          "ap": "-3",
+          "damage": "2"
+        },
+        "abilities": "Hazardous, Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Screamer pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "2"
+        },
+        "abilities": "Ignores Cover, Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Master-crafted power sword",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Phoenix power spear",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": "7",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Lance",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Power fist",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "2+",
+          "strength": "8",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Rapture lash",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "2+",
+          "strength": "4",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Extra Attacks",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Lord-Kakophonist": {
+    "name": "Lord Kakophonist",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Lord-Kakophonist",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Leader",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Obsessive Annunciation",
+        "description": "While this model is leading a unit, ranged weapons equipped by models in that unit have the [SUSTAINED HITS 1] ability.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Doom Siren",
+        "description": "In your Shooting phase, after this model’s unit has shot, select one enemy INFANTRY unit hit by one or more of those attacks and roll three D6: for each 4+, that enemy unit suffers 1 mortal wound. If an enemy unit suffers one or more mortal wounds as a result of this ability, it must take a Battle-shock test.",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "This model can be attached to the following units",
+        "description": "Chaos TerminatorsNoise Marines",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "6\"",
+      "toughness": "5",
+      "save": "2+",
+      "wounds": "6",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": "4+"
+    },
+    "keywords": [
+      "INFANTRY",
+      "CHARACTER",
+      "GRENADES",
+      "CHAOS",
+      "SLAANESH",
+      "LORD KAKOPHONIST"
+    ],
+    "tags": [
+      "infantry",
+      "character",
+      "grenades",
+      "chaos",
+      "slaanesh",
+      "lord-kakophonist"
+    ],
+    "weapons": [
+      {
+        "name": "Screamer pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "2+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "2"
+        },
+        "abilities": "Ignores Cover, Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Power sword",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Lucius-the-Eternal": {
+    "name": "Lucius the Eternal",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Lucius-the-Eternal",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Feel No Pain 5+, Leader, Lone Operative",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "A Challenge Worthy of Skill",
+        "description": "Each time this model makes an attack that targets a CHARACTER, MONSTER or WALKER unit, you can re-roll the Hit roll and you can re-roll the Wound roll.Duellist’s",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Hubris",
+        "description": "At the start of the Fight phase; if this model is not leading a unit, until the end of the phase, it has the Fights First ability.",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "This model can be attached to the following unit",
+        "description": "Flawless Blades",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "8\"",
+      "toughness": "5",
+      "save": "2+",
+      "wounds": "6",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": "4+"
+    },
+    "keywords": [
+      "INFANTRY",
+      "CHARACTER",
+      "EPIC HERO",
+      "CHAOS",
+      "SLAANESH",
+      "LUCIUS THE ETERNAL"
+    ],
+    "tags": [
+      "infantry",
+      "character",
+      "epic-hero",
+      "chaos",
+      "slaanesh",
+      "lucius-the-eternal"
+    ],
+    "weapons": [
+      {
+        "name": "Blade of the Laer",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "2+",
+          "strength": "8",
+          "ap": "-3",
+          "damage": "3"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Lash of Torment",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "10",
+          "skill": "2+",
+          "strength": "4",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Sustained Hits 1",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Maulerfiend": {
+    "name": "Maulerfiend",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Maulerfiend",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Deadly Demise D3",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Glutton for Punishment",
+        "description": "Each time this model makes an attack, if it is below its Starting Strength, add 1 to the Hit roll. If this model is also Below Half-strength, add 1 to the Wound roll as well.",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "DAMAGED: 1-4 WOUNDS REMAINING",
+        "description": "While this model has 1-4 wounds remaining, each time this model makes an attack, subtract 1 from the Hit roll.",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "10\"",
+      "toughness": "10",
+      "save": "3+",
+      "wounds": "12",
+      "leadership": "6+",
+      "objectiveControl": "3",
+      "invulnerableSave": "5+"
+    },
+    "keywords": [
+      "VEHICLE",
+      "WALKER",
+      "CHAOS",
+      "DAEMON",
+      "SLAANESH",
+      "MAULERFIEND"
+    ],
+    "tags": [
+      "vehicle",
+      "walker",
+      "chaos",
+      "daemon",
+      "slaanesh",
+      "maulerfiend"
+    ],
+    "weapons": [
+      {
+        "name": "Magma cutters",
+        "type": "Ranged",
+        "stats": {
+          "range": "6\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "9",
+          "ap": "-4",
+          "damage": "D6"
+        },
+        "abilities": "Melta 2",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Lasher tendrils",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": "7",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Extra Attacks",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Maulerfiend fists",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": "14",
+          "ap": "-2",
+          "damage": "D6+1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Noise-Marines": {
+    "name": "Noise Marines",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Noise-Marines",
+    "abilities": [
+      {
+        "name": "Terrifying Crescendo",
+        "description": "In your Shooting phase, after this unit has shot, select one enemy unit hit by one or more of those attacks. Until the start of your next Shooting phase, each time a Battle-shock or Leadership test is taken for that enemy unit, subtract 1 from that test.",
+        "phases": [
+          "Shooting"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "6\"",
+      "toughness": "5",
+      "save": "3+",
+      "wounds": "2",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": ""
+    },
+    "keywords": [
+      "INFANTRY",
+      "CHAOS",
+      "SLAANESH",
+      "NOISE MARINES"
+    ],
+    "tags": [
+      "infantry",
+      "chaos",
+      "slaanesh",
+      "noise-marines"
+    ],
+    "weapons": [
+      {
+        "name": "Blastmaster – single frequency",
+        "type": "Ranged",
+        "stats": {
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": "10",
+          "ap": "-2",
+          "damage": "3"
+        },
+        "abilities": "Ignores Cover",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Blastmaster – varied frequency",
+        "type": "Ranged",
+        "stats": {
+          "range": "18\"",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": "6",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Ignores Cover",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Screamer pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "2"
+        },
+        "abilities": "Ignores Cover, Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Sonic blaster",
+        "type": "Ranged",
+        "stats": {
+          "range": "18\"",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "2"
+        },
+        "abilities": "Ignores Cover",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Power sword",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Sorcerer": {
+    "name": "Sorcerer",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Sorcerer",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Leader",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "ABILITIES",
+        "description": "Warped Interference (Psychic): While this model is leading a unit, each time a ranged attack targets that unit, models in it have the Benefit of Cover against that attack.Wracking Agonies (Psychic): In your Shooting phase, after this model has shot, select one INFANTRY unit hit by one or more of those attacks made with its Agonising Energies. Until the start of your next turn, that unit is wracked with agonies. While a unit is wracked with agonies, subtract 2\" from its Move characteristic and subtract 2 from Charge rolls made for it.",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "This model can be attached to the following units",
+        "description": "InfractorsNoise MarinesTormentors",
+        "phases": [
+          "Passive"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "7\"",
+      "toughness": "4",
+      "save": "3+",
+      "wounds": "4",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": ""
+    },
+    "keywords": [
+      "INFANTRY",
+      "CHARACTER",
+      "PSYKER",
+      "GRENADES",
+      "CHAOS",
+      "SLAANESH",
+      "SORCERER"
+    ],
+    "tags": [
+      "infantry",
+      "character",
+      "psyker",
+      "grenades",
+      "chaos",
+      "slaanesh",
+      "sorcerer"
+    ],
+    "weapons": [
+      {
+        "name": "Agonising Energies – witchfire",
+        "type": "Ranged",
+        "stats": {
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "D3"
+        },
+        "abilities": "Psychic",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Agonising Energies – focused witchfire",
+        "type": "Ranged",
+        "stats": {
+          "range": "18\"",
+          "attacks": "D6",
+          "skill": "3+",
+          "strength": "6",
+          "ap": "-2",
+          "damage": "D3"
+        },
+        "abilities": "Devastating Wounds, Hazardous, Psychic",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Bolt pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Pistol",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Force weapon",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "6",
+          "ap": "-2",
+          "damage": "D3"
+        },
+        "abilities": "Psychic",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Tormentors": {
+    "name": "Tormentors",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Tormentors",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Infiltrators",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Objective Defiled",
+        "description": "At the end of your Command phase, if this unit is within range of an objective marker you control, that objective marker remains under your control until your opponent’s Level of Control over that objective marker is greater than yours at the end of a phase.",
+        "phases": [
+          "Command"
+        ]
+      },
+      {
+        "name": "Icon of Excess",
+        "description": "At the end of your Shooting phase or the Fight phase, if the bearer’s unit destroyed one or more enemy units that phase, the bearer’s unit takes a Leadership test. If that test is passed, you gain 1CP.",
+        "phases": [
+          "Shooting",
+          "Fight"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "7\"",
+      "toughness": "4",
+      "save": "3+",
+      "wounds": "2",
+      "leadership": "6+",
+      "objectiveControl": "2",
+      "invulnerableSave": ""
+    },
+    "keywords": [
+      "INFANTRY",
+      "BATTLELINE",
+      "GRENADES",
+      "CHAOS",
+      "SLAANESH",
+      "TORMENTORS"
+    ],
+    "tags": [
+      "infantry",
+      "battleline",
+      "grenades",
+      "chaos",
+      "slaanesh",
+      "tormentors"
+    ],
+    "weapons": [
+      {
+        "name": "Bolt pistol",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Pistol, Precision",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Boltgun",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Precision",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Meltagun",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "9",
+          "ap": "-4",
+          "damage": "D6"
+        },
+        "abilities": "Melta 2, Precision",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma gun - standard",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "7",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Precision, Rapid Fire 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma gun - supercharge",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "8",
+          "ap": "-3",
+          "damage": "2"
+        },
+        "abilities": "Hazardous, Precision, Rapid Fire 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma pistol - standard",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "7",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Pistol, Precision",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Plasma pistol - supercharge",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "1",
+          "skill": "3+",
+          "strength": "8",
+          "ap": "-3",
+          "damage": "2"
+        },
+        "abilities": "Hazardous, Pistol, Precision",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Close combat weapon",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Power sword",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Rapture lash",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "6",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  },
+  "/wh40k10ed/factions/emperor-s-children/Chaos-Terminators": {
+    "name": "Chaos Terminators",
+    "faction": "Emperor’s Children",
+    "factionAbilities": [
+      {
+        "name": "Thrill Seekers",
+        "kind": "Faction Rule",
+        "description": "If your Army Faction is EMPEROR'S CHILDREN, this unit is eligible to shoot and declare a charge in a turn in which it Advanced or Fell Back, but when doing so: it cannot target a unit it was within Engagement Range of at the start of the turn, and it cannot target a unit that was the target of another unit's charge or attack this phase."
+      }
+    ],
+    "sourcePath": "/wh40k10ed/factions/emperor-s-children/Chaos-Terminators",
+    "abilities": [
+      {
+        "name": "CORE",
+        "description": "Deep Strike",
+        "phases": [
+          "Passive"
+        ]
+      },
+      {
+        "name": "Lethal Obsession",
+        "description": "In your Shooting phase, each time this unit is selected to shoot, if it makes one or more ranged attacks and all of those attacks target the same enemy unit, until the end of the turn, each time this unit declares a charge, if that enemy unit is a target of that charge, you can re-roll the Charge roll.",
+        "phases": [
+          "Shooting"
+        ]
+      }
+    ],
+    "statline": {
+      "movement": "6\"",
+      "toughness": "5",
+      "save": "2+",
+      "wounds": "3",
+      "leadership": "6+",
+      "objectiveControl": "1",
+      "invulnerableSave": "4+"
+    },
+    "keywords": [
+      "INFANTRY",
+      "CHAOS",
+      "SLAANESH",
+      "TERMINATOR",
+      "TERMINATOR SQUAD"
+    ],
+    "tags": [
+      "infantry",
+      "chaos",
+      "slaanesh",
+      "terminator",
+      "terminator-squad",
+      "chaos-terminators"
+    ],
+    "weapons": [
+      {
+        "name": "Combi-bolter",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "2",
+          "skill": "3+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Rapid Fire 2",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Combi-weapon",
+        "type": "Ranged",
+        "stats": {
+          "range": "24\"",
+          "attacks": "1",
+          "skill": "4+",
+          "strength": "4",
+          "ap": "0",
+          "damage": "1"
+        },
+        "abilities": "Anti-infantry 4+, Devastating Wounds, Rapid Fire 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Heavy flamer",
+        "type": "Ranged",
+        "stats": {
+          "range": "12\"",
+          "attacks": "D6",
+          "skill": "N/A",
+          "strength": "5",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Ignores Cover, Torrent",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Reaper autocannon",
+        "type": "Ranged",
+        "stats": {
+          "range": "36\"",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "7",
+          "ap": "-1",
+          "damage": "1"
+        },
+        "abilities": "Devastating Wounds, Sustained Hits 1",
+        "phases": [
+          "Shooting"
+        ]
+      },
+      {
+        "name": "Accursed weapon",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "4",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Chainfist",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "4+",
+          "strength": "8",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "Anti-vehicle 3+",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Paired accursed weapons",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "5",
+          "skill": "3+",
+          "strength": "5",
+          "ap": "-2",
+          "damage": "1"
+        },
+        "abilities": "Twin-linked",
+        "phases": [
+          "Fight"
+        ]
+      },
+      {
+        "name": "Power fist",
+        "type": "Melee",
+        "stats": {
+          "range": "Melee",
+          "attacks": "3",
+          "skill": "3+",
+          "strength": "8",
+          "ap": "-2",
+          "damage": "2"
+        },
+        "abilities": "",
+        "phases": [
+          "Fight"
+        ]
+      }
+    ],
+    "supportedPhases": [
+      "Command",
+      "Movement",
+      "Shooting",
+      "Charge",
+      "Fight"
+    ]
+  }
+}

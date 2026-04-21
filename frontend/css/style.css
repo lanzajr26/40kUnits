@@ -134,6 +134,24 @@ h5 {
   display: none;
 }
 
+.panel-head-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sync-status {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--ok);
+}
+
+.sync-status.error {
+  color: var(--error);
+}
+
 .panel {
   position: relative;
   background:

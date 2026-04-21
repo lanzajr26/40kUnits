@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>40kUnits | Phase Ability Viewer</title>
+    <title>PhaseForge | Phase Ability Viewer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -15,15 +15,21 @@
 
     <header class="site-header">
       <p class="kicker">Warhammer 40,000 Tactical Reference</p>
-      <h1>40kUnits</h1>
-      <p class="subtitle">Choose a unit. Choose a phase. See only what matters right now.</p>
+      <h1>PhaseForge</h1>
+      <p class="subtitle">Choose a unit. Choose a phase. Hone your strategy.</p>
     </header>
 
     <main class="app-shell">
       <section id="view-army" class="panel army-panel">
         <div class="panel-head">
-          <h2>Emperor's Children Roster</h2>
-          <p>Starting set for v1. Select a unit to load phase-specific actions and interactions.</p>
+          <div class="panel-head-row">
+            <div>
+              <h2>Emperor's Children Roster</h2>
+              <p>Starting set for v1. Select a unit to load phase-specific actions and interactions.</p>
+            </div>
+            <button id="sync-button" class="button-secondary" type="button">Resync Rosters</button>
+          </div>
+          <div id="sync-status" class="sync-status hidden"></div>
         </div>
         <div id="unit-list" class="unit-grid"></div>
       </section>
@@ -32,7 +38,7 @@
         <header class="tactical-topbar panel">
           <div class="topbar-brand">
             <p class="kicker">Tactical Interface</p>
-            <h2>40kUnits</h2>
+            <h2>Unit Selection</h2>
           </div>
 
           <div class="topbar-controls">
@@ -56,7 +62,7 @@
           <aside class="phase-rail panel">
             <div class="rail-head">
               <p class="eyebrow">Phase Selector</p>
-              <p class="rail-copy">Choose the current step of play to filter the unit reference.</p>
+              <p class="rail-copy">Filter available strategies and loadouts by phase.</p>
             </div>
             <nav id="phase-tabs" class="phase-tabs" aria-label="Phase navigation"></nav>
           </aside>
@@ -75,8 +81,8 @@
 
                   <section class="unit-faction-panel">
                     <div class="section-head compact">
-                      <p class="eyebrow">Faction Rule</p>
-                      <h3>Faction</h3>
+                      <p class="eyebrow">Faction</p>
+                      <h3>Emperor's Children</h3>
                     </div>
                     <div id="faction-ability-list" class="faction-card-list"></div>
                   </section>
